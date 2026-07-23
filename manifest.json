@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Cat Counter",
+  "version": "0.1.0",
+  "description": "Counts how many times the word \"cat\" appears on the current page.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Count \"cat\" on this page"
+  },
+  "permissions": ["activeTab", "scripting"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "cat-counter@zanajipsen.example",
+      "strict_min_version": "128.0"
+    }
+  }
+}

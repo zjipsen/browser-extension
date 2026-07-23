@@ -1,0 +1,11 @@
+{
+  "name": "cat-counter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser extension that counts how many times the word \"cat\" appears on the current page.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

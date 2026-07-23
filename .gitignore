@@ -1,0 +1,10 @@
+# Node
+node_modules/
+
+# Packaged builds
+*.zip
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/

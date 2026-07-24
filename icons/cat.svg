@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Low-poly ginger cat head, built from flat-shaded triangles. -->
+  <g stroke="#00000012" stroke-width="0.5" stroke-linejoin="round">
+    <!-- Left ear -->
+    <polygon points="36,14 26,58 58,44" fill="#D57A32"/>
+    <polygon points="36,14 58,44 44,30" fill="#E8944B"/>
+    <polygon points="38,26 34,50 52,44" fill="#C9668A"/>
+    <!-- Right ear -->
+    <polygon points="92,14 70,44 102,58" fill="#D57A32"/>
+    <polygon points="92,14 84,30 70,44" fill="#E8944B"/>
+    <polygon points="90,26 76,44 94,50" fill="#C9668A"/>
+
+    <!-- Forehead -->
+    <polygon points="64,38 26,58 46,52" fill="#F6B26B"/>
+    <polygon points="64,38 46,52 64,50" fill="#F9C79A"/>
+    <polygon points="64,38 64,50 82,52" fill="#F6B26B"/>
+    <polygon points="64,38 82,52 102,58" fill="#E8944B"/>
+
+    <!-- Upper cheeks -->
+    <polygon points="26,58 24,84 46,52" fill="#E8944B"/>
+    <polygon points="46,52 24,84 44,74" fill="#F6B26B"/>
+    <polygon points="102,58 82,52 104,84" fill="#F6B26B"/>
+    <polygon points="82,52 84,74 104,84" fill="#E8944B"/>
+
+    <!-- Center face -->
+    <polygon points="46,52 44,74 64,50" fill="#FBE0C0"/>
+    <polygon points="64,50 44,74 64,86" fill="#F9C79A"/>
+    <polygon points="64,50 64,86 84,74" fill="#FBE0C0"/>
+    <polygon points="64,50 84,74 82,52" fill="#F9C79A"/>
+
+    <!-- Lower cheeks / jaw -->
+    <polygon points="24,84 44,74 42,102" fill="#D57A32"/>
+    <polygon points="44,74 64,86 42,102" fill="#E8944B"/>
+    <polygon points="104,84 84,74 86,102" fill="#E8944B"/>
+    <polygon points="84,74 64,86 86,102" fill="#D57A32"/>
+
+    <!-- Chin -->
+    <polygon points="64,86 42,102 64,112" fill="#F6B26B"/>
+    <polygon points="64,86 86,102 64,112" fill="#E8944B"/>
+
+    <!-- Eyes (low-poly diamonds) -->
+    <polygon points="46,62 52,66 46,70 42,66" fill="#3F8F4F"/>
+    <polygon points="82,62 86,66 82,70 76,66" fill="#3F8F4F"/>
+    <polygon points="46,63 48,66 46,69 44,66" fill="#14260F"/>
+    <polygon points="82,63 84,66 82,69 80,66" fill="#14260F"/>
+
+    <!-- Nose -->
+    <polygon points="58,80 70,80 64,88" fill="#C9668A"/>
+  </g>
+</svg>

@@ -1,19 +1,21 @@
 # Cat Counter
 
 A tiny cross-browser (Chrome + Firefox) extension that reads the current page and
-shows how many times the word **"cat"** appears. Built as a prototype / learning
-project.
+counts how many times a word appears. Type any word in the popup (it starts on
+**"cat"**) and the count updates live as you type. Built as a prototype /
+learning project.
 
-"cat" is matched as a **whole word, case-insensitively** — so `Cat` and `CAT`
-count, but `category`, `cats`, and `concatenate` do not.
+Words are matched as **whole words, case-insensitively** — so searching `cat`
+matches `Cat` and `CAT`, but not `category`, `cats`, or `concatenate`.
 
 ## How it works
 
 - **manifest.json** — Manifest V3, shared by both browsers. Requests only
   `activeTab` + `scripting`, so it can read a page only when you click the icon.
-- **popup.html / popup.js** — clicking the toolbar icon opens a popup that grabs
-  the active tab's visible text (`document.body.innerText`) via
-  `chrome.scripting.executeScript` and shows the count.
+- **popup.html / popup.js** — clicking the toolbar icon opens a popup with a
+  text input. It reads the active tab's visible text (`document.body.innerText`)
+  **once** via `chrome.scripting.executeScript`, then re-counts locally on every
+  keystroke — so typing stays instant.
 - **count.js** — the pure `countWord(text, word)` function (the actual counting
   logic), kept separate so it can be unit-tested without a browser.
 
@@ -21,9 +23,10 @@ count, but `category`, `cats`, and `concatenate` do not.
 cat-counter/
   manifest.json
   popup.html
-  popup.js        orchestrates: read the page → count → render
+  popup.js        orchestrates: read the page once → count on input → render
   count.js        pure counting logic
   count.test.js   tests for count.js
+  icons/          cat.svg + rasterized PNGs (16/32/48/128)
 ```
 
 ## Install (development)

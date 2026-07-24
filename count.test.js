@@ -25,3 +25,12 @@ test('returns 0 when there are no matches', () => {
 test('handles empty text', () => {
   assert.equal(countWord('', 'cat'), 0)
 })
+
+test('counts an arbitrary word, not just "cat"', () => {
+  assert.equal(countWord('dog Dog DOG dogma', 'dog'), 3)
+})
+
+test('escapes regex special characters in the word', () => {
+  // Without escaping, "a.b" would match "axb" too (. as a wildcard).
+  assert.equal(countWord('a.b axb a.b', 'a.b'), 2)
+})

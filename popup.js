@@ -1,16 +1,20 @@
 import { countWord } from './count.js'
 
-const WORD = 'cat'
+const input = document.getElementById('word')
 const output = document.getElementById('count')
 
-async function run() {
-  if (!output) {
+// The active tab's visible text, read once when the popup opens. Counting then
+// happens locally on every keystroke, so there's no re-scan per character.
+let pageText = ''
+
+async function init() {
+  if (!input || !output) {
     return
   }
 
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true })
   if (!tab?.id) {
-    showMessage('No active tab.')
+    disable('No active tab.')
     return
   }
 
@@ -19,18 +23,31 @@ async function run() {
       target: { tabId: tab.id },
       func: () => document.body?.innerText ?? '',
     })
-    showCount(countWord(injection?.result ?? '', WORD))
+    pageText = injection?.result ?? ''
   } catch {
-    // Browsers block script injection on internal pages (chrome://, about:,
-    // the add-on stores, etc.), which surfaces here as a rejected promise.
-    showMessage("Can't read this page.")
-  }
-}
-
-function showCount(count) {
-  if (!output) {
+    // Browsers block injection on internal pages (chrome://, about:, the
+    // add-on stores, etc.), which surfaces here as a rejected promise.
+    disable("Can't read this page.")
     return
   }
+
+  input.addEventListener('input', render)
+  render()
+  input.focus()
+  input.select()
+}
+
+function render() {
+  const word = input.value.trim()
+  if (!word) {
+    output.classList.remove('msg')
+    output.textContent = 'Type a word to count.'
+    return
+  }
+  showCount(word, countWord(pageText, word))
+}
+
+function showCount(word, count) {
   output.classList.remove('msg')
   output.textContent = ''
 
@@ -38,19 +55,13 @@ function showCount(count) {
   num.className = 'num'
   num.textContent = String(count)
 
-  output.append(
-    `The word "${WORD}" appears `,
-    num,
-    count === 1 ? ' time.' : ' times.',
-  )
+  output.append(`"${word}" appears `, num, count === 1 ? ' time.' : ' times.')
 }
 
-function showMessage(message) {
-  if (!output) {
-    return
-  }
+function disable(message) {
+  input.disabled = true
   output.classList.add('msg')
   output.textContent = message
 }
 
-run()
+init()
